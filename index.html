@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texas Dental Services – Houston, TX</title>
+  <meta name="description" content="Texas Dental Services provides expert dental care in Houston, TX. From teeth cleaning to emergency dental care, book your appointment today!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data: Local Business -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Texas Dental Services",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5616 Lawndale St # A204",
+      "addressLocality": "Houston",
+      "addressRegion": "TX",
+      "postalCode": "77023",
+      "addressCountry": "US"
+    },
+    "telephone": "+17139268896",
+    "openingHours": ["Mo-Fr 09:00-18:00", "Sa 10:00-15:00"],
+    "url": "https://texasdentalservices.com"
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #5AC8FA;
+      --blue-dark: #3ab0e8;
+      --white: #FFFFFF;
+      --gray-light: #F5F5F5;
+      --gray-mid: #E0E0E0;
+      --gray-text: #555;
+      --dark: #1a1a2e;
+      --font-head: 'Poppins', sans-serif;
+      --font-body: 'Roboto', sans-serif;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --radius: 14px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-mid);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 700; font-size: 1.2rem;
+      color: var(--dark);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--gray-text);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links a.active {
+      color: var(--blue);
+      font-weight: 700;
+      position: relative;
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; border-radius: 2px;
+      background: var(--blue);
+    }
+    .nav-cta {
+      background: var(--blue); color: var(--white);
+      border: none; border-radius: 50px;
+      padding: 9px 22px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover { background: var(--blue-dark); transform: scale(1.04); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: var(--transition); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e8f7ff 0%, #f0fbff 50%, #ffffff 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 90px 5% 60px;
+      position: relative; overflow: hidden;
+      gap: 48px;
+    }
+    .hero-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; width: 100%; max-width: 1200px;
+    }
+    .hero-content { flex: 1; min-width: 0; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(90,200,250,0.15); border: 1px solid rgba(90,200,250,0.4);
+      color: var(--blue-dark); border-radius: 50px;
+      padding: 6px 16px; font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: "🦷"; }
+    .hero-content h1 {
+      font-family: var(--font-head);
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      font-weight: 800; line-height: 1.2;
+      color: var(--dark);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-content h1 span { color: var(--blue); }
+    .hero-content p {
+      margin-top: 16px; font-size: 1.05rem; color: var(--gray-text);
+      line-height: 1.7;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      margin-top: 32px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      padding: 14px 30px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 15px rgba(90,200,250,0.4);
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(90,200,250,0.5); }
+    .btn-outline {
+      background: transparent; color: var(--dark);
+      padding: 14px 30px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: 2px solid var(--gray-mid); cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .hero-stat strong {
+      display: block; font-family: var(--font-head);
+      font-size: 1.6rem; font-weight: 800; color: var(--dark);
+    }
+    .hero-stat span { font-size: 0.82rem; color: var(--gray-text); }
+
+    /* Hero image side */
+    .hero-visual {
+      flex: 0 0 420px;
+      position: relative;
+      animation: fadeIn 1s 0.3s ease both;
+    }
+    .hero-visual img {
+      width: 100%; border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      display: block;
+    }
+    .hero-float-card {
+      position: absolute; background: var(--white);
+      border-radius: 14px; padding: 12px 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      font-family: var(--font-head); font-size: 0.8rem;
+      display: flex; align-items: center; gap: 10px;
+      white-space: nowrap;
+    }
+    .hero-float-card.card1 { bottom: 20px; left: -16px; animation: float 3s ease-in-out infinite; }
+    .hero-float-card.card2 { top: 20px; right: -16px; animation: float 3s 1.5s ease-in-out infinite; }
+    .hero-float-card .icon { font-size: 1.3rem; }
+    .hero-float-card strong { display: block; font-weight: 700; color: var(--dark); font-size: 0.82rem; }
+    .hero-float-card small { color: var(--gray-text); font-size: 0.74rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 80px 5%; }
+    .section-label {
+      text-align: center; color: var(--blue-dark);
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      text-align: center; font-family: var(--font-head);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800; color: var(--dark); margin-bottom: 10px;
+    }
+    .section-sub {
+      text-align: center; color: var(--gray-text);
+      font-size: 1rem; max-width: 520px; margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--gray-light); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 32px 24px; text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: default;
+    }
+    .service-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+    .service-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .service-card h3 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .service-card p { font-size: 0.88rem; color: var(--gray-text); line-height: 1.6; margin-bottom: 20px; }
+    .btn-sm {
+      background: var(--blue); color: var(--white);
+      padding: 9px 22px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      display: inline-block;
+    }
+    .btn-sm:hover { background: var(--blue-dark); transform: scale(1.05); }
+    .btn-sm.pulse-cta {
+      animation: ctaPulse 0.8s ease 3;
+    }
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(90,200,250,0.5); }
+      50%       { box-shadow: 0 0 0 8px rgba(90,200,250,0); transform: scale(1.08); }
+    }
+    /* Services section entrance highlight */
+    #services.section-highlight .section-title {
+      animation: titlePop 0.5s ease both;
+    }
+    @keyframes titlePop {
+      0%   { transform: scale(0.97); }
+      60%  { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    /* Staggered card entrance on nav click */
+    .service-card.card-enter {
+      animation: cardEnter 0.5s ease both;
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--white); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px; max-width: 900px; margin: 0 auto;
+    }
+    @media (max-width: 600px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+    .review-card {
+      background: var(--gray-light); border-radius: var(--radius);
+      padding: 28px 24px; box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+    .review-card:hover { transform: translateY(-4px); }
+    .review-stars { color: #FFB800; font-size: 1rem; margin-bottom: 12px; }
+    .review-card p { font-size: 0.92rem; color: var(--gray-text); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.9rem;
+      font-family: var(--font-head);
+    }
+    .review-author strong { font-size: 0.88rem; font-weight: 700; display: block; }
+    .review-author small { font-size: 0.78rem; color: var(--gray-text); }
+
+    /* ── WHY US ── */
+    #why { background: var(--gray-light); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; max-width: 900px; margin: 0 auto;
+    }
+    .why-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 32px 24px; text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+    .why-card:hover { transform: translateY(-5px); }
+    .why-icon {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(90,200,250,0.15), rgba(90,200,250,0.3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin: 0 auto 16px;
+    }
+    .why-card h3 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .why-card p { font-size: 0.88rem; color: var(--gray-text); line-height: 1.6; }
+
+    /* ── BOOKING FORM ── */
+    #booking { background: var(--white); }
+    .form-wrap {
+      max-width: 600px; margin: 0 auto;
+      background: var(--gray-light); border-radius: 20px;
+      padding: 40px; box-shadow: var(--shadow);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--dark); }
+    .form-group input,
+    .form-group select {
+      padding: 12px 16px; border-radius: 10px;
+      border: 1.5px solid var(--gray-mid);
+      font-size: 0.92rem; font-family: var(--font-body);
+      background: var(--white); color: var(--dark);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(90,200,250,0.2);
+    }
+    .form-submit {
+      width: 100%; padding: 15px;
+      background: var(--blue); color: var(--white);
+      border: none; border-radius: 50px;
+      font-size: 1rem; font-weight: 700;
+      font-family: var(--font-head);
+      cursor: pointer; margin-top: 8px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 15px rgba(90,200,250,0.4);
+    }
+    .form-submit:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(90,200,250,0.5); }
+    .form-thanks {
+      display: none; text-align: center; padding: 20px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .form-thanks .thanks-icon { font-size: 3rem; margin-bottom: 12px; }
+    .form-thanks h3 { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; color: var(--dark); }
+    .form-thanks p { color: var(--gray-text); margin-top: 8px; }
+
+    /* ── CTA BANNER ── */
+    #cta {
+      background: linear-gradient(135deg, #5AC8FA 0%, #3ab0e8 100%);
+      text-align: center; padding: 80px 5%;
+      position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ""; position: absolute;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      top: -100px; right: -100px;
+    }
+    #cta::after {
+      content: ""; position: absolute;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      bottom: -80px; left: -80px;
+    }
+    #cta h2 {
+      font-family: var(--font-head); font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800; color: var(--white); margin-bottom: 12px;
+    }
+    #cta p { color: rgba(255,255,255,0.85); font-size: 1rem; margin-bottom: 32px; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .btn-white {
+      background: var(--white); color: var(--blue-dark);
+      padding: 14px 30px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .btn-outline-white {
+      background: transparent; color: var(--white);
+      padding: 14px 30px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: 2px solid rgba(255,255,255,0.7); cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.75);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px; max-width: 1000px; margin: 0 auto 40px;
+    }
+    .footer-brand .nav-logo { color: var(--white); margin-bottom: 14px; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
+    .footer-brand .footer-contact { margin-top: 16px; }
+    .footer-brand .footer-contact a {
+      display: flex; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.88rem; margin-bottom: 8px;
+      transition: color var(--transition);
+    }
+    .footer-brand .footer-contact a:hover { color: var(--blue); }
+    .footer-col h4 {
+      font-family: var(--font-head); font-size: 0.9rem;
+      font-weight: 700; color: var(--white); margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.65); text-decoration: none;
+      font-size: 0.88rem; transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--blue); }
+    .footer-hours p { font-size: 0.88rem; margin-bottom: 6px; }
+    .footer-hours span { color: var(--white); font-weight: 500; }
+    .footer-social { display: flex; gap: 12px; margin-top: 16px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1rem;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .social-btn:hover { background: var(--blue); transform: scale(1.1); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px; text-align: center;
+      font-size: 0.82rem; color: rgba(255,255,255,0.4);
+      max-width: 1000px; margin: 0 auto;
+    }
+
+    /* ── STICKY CALL BUTTON ── */
+    .sticky-call {
+      display: none;
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      background: var(--blue); color: var(--white);
+      width: 58px; height: 58px; border-radius: 50%;
+      align-items: center; justify-content: center;
+      font-size: 1.5rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(90,200,250,0.5);
+      animation: pulse 2s infinite;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(90,200,250,0.5); }
+      50%       { box-shadow: 0 4px 30px rgba(90,200,250,0.8); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+
+    /* Large desktop */
+    @media (max-width: 1100px) {
+      .hero-visual { flex: 0 0 360px; }
+    }
+
+    /* Tablet landscape */
+    @media (max-width: 900px) {
+      .hero-inner { gap: 28px; }
+      .hero-visual { flex: 0 0 300px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Tablet portrait */
+    @media (max-width: 768px) {
+      section { padding: 60px 5%; }
+      /* Hero stacks: image on top, text below */
+      #hero { padding: 88px 5% 52px; gap: 0; }
+      .hero-inner {
+        flex-direction: column-reverse;
+        align-items: center;
+        text-align: center;
+        gap: 32px;
+      }
+      .hero-visual {
+        flex: none;
+        width: min(340px, 80vw);
+        margin: 0 auto;
+      }
+      .hero-float-card.card1 { left: -8px; bottom: 12px; }
+      .hero-float-card.card2 { right: -8px; top: 12px; }
+      .hero-badge { margin: 0 auto 16px; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; gap: 24px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-wrap { padding: 28px 20px; }
+      #cta { padding: 60px 5%; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      /* Nav */
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--white); padding: 8px 6%;
+        border-bottom: 1px solid var(--gray-mid);
+        gap: 0; z-index: 99;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+      .nav-links.open li { border-bottom: 1px solid var(--gray-light); }
+      .nav-links.open a { display: block; padding: 14px 0; font-size: 1rem; font-weight: 600; }
+
+      /* Hero */
+      #hero { padding: 80px 5% 48px; }
+      .hero-visual { width: min(300px, 85vw); }
+      .hero-float-card { font-size: 0.72rem; padding: 9px 12px; gap: 7px; }
+      .hero-float-card .icon { font-size: 1.1rem; }
+      .hero-btns { flex-direction: column; align-items: stretch; gap: 12px; }
+      .hero-btns a { text-align: center; padding: 15px 20px; }
+      .hero-stat strong { font-size: 1.3rem; }
+
+      /* Sections */
+      section { padding: 48px 5%; }
+      .section-title { font-size: 1.45rem; }
+      .section-sub { font-size: 0.92rem; margin-bottom: 28px; }
+
+      /* Services */
+      .services-grid { grid-template-columns: 1fr; gap: 14px; }
+      .service-card { padding: 22px 18px; }
+      .btn-sm { width: 100%; padding: 12px; font-size: 0.9rem; }
+
+      /* Reviews */
+      .reviews-grid { grid-template-columns: 1fr; gap: 14px; }
+
+      /* Why Us */
+      .why-grid { grid-template-columns: 1fr; gap: 14px; }
+      .why-card { padding: 22px 18px; }
+
+      /* Form */
+      .form-wrap { padding: 22px 14px; border-radius: 16px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .form-group input, .form-group select { font-size: 1rem; padding: 14px 16px; }
+      .form-submit { padding: 16px; font-size: 1rem; }
+
+      /* CTA */
+      #cta { padding: 48px 5%; }
+      #cta h2 { font-size: 1.4rem; }
+      .cta-btns { flex-direction: column; align-items: stretch; gap: 12px; }
+      .btn-white, .btn-outline-white { text-align: center; padding: 15px 20px; }
+
+      /* Footer */
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      footer { padding: 48px 5% 100px; }
+      .footer-bottom { font-size: 0.78rem; }
+
+      /* Sticky call */
+      .sticky-call { display: none; }
+
+      /* Bottom CTA bar */
+      .mobile-cta-bar { display: flex; }
+    }
+
+    /* Very small phones */
+    @media (max-width: 360px) {
+      .hero-content h1 { font-size: 1.65rem; }
+      .nav-logo { font-size: 1rem; }
+      .hero-float-card { display: none; }
+    }
+    /* ── MOBILE BOTTOM CTA BAR ── */
+    .mobile-cta-bar {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 150;
+      background: var(--white);
+      border-top: 1px solid var(--gray-mid);
+      padding: 10px 16px;
+      gap: 10px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    }
+    .mobile-cta-bar a {
+      flex: 1; text-align: center;
+      padding: 13px 10px; border-radius: 50px;
+      font-weight: 700; font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .mobile-cta-bar .bar-call {
+      background: var(--blue); color: var(--white);
+      box-shadow: 0 4px 12px rgba(90,200,250,0.4);
+    }
+    .mobile-cta-bar .bar-book {
+      background: var(--gray-light); color: var(--dark);
+      border: 1.5px solid var(--gray-mid);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">🦷 <span>Texas</span> Dental</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#booking">Appointment</a></li>
+    </ul>
+    <a href="tel:+17139268896" class="nav-cta">📞 Call Now</a>
+    <div class="nav-hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">Houston's Trusted Dental Clinic</div>
+        <h1>Trusted Dental Care<br/>in <span>Houston</span></h1>
+        <p>Professional, affordable, and patient-focused dental services for the whole family.</p>
+        <div class="hero-btns">
+          <a href="tel:+17139268896" class="btn-primary">📞 Call Now</a>
+          <a href="#booking" class="btn-outline">📅 Book Appointment</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>500+</strong><span>Happy Patients</span></div>
+          <div class="hero-stat"><strong>10+</strong><span>Years Experience</span></div>
+          <div class="hero-stat"><strong>5★</strong><span>Google Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Modern dental clinic" loading="lazy" />
+        <div class="hero-float-card card1">
+          <div class="icon">✅</div>
+          <div><strong>Accepting New Patients</strong><small>Walk-ins Welcome</small></div>
+        </div>
+        <div class="hero-float-card card2">
+          <div class="icon">⏰</div>
+          <div><strong>Open Today</strong><small>Mon–Fri 9am–6pm</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label">Our Expertise</p>
+    <h2 class="section-title">Quality Dental Care for Every Need</h2>
+    <p class="section-sub">Comprehensive Dental Services in Houston</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🪥</div>
+        <h3>Teeth Cleaning</h3>
+        <p>Professional hygiene care to keep your smile healthy and bright.</p>
+        <a href="#booking" class="btn-sm">Book Now</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">✨</div>
+        <h3>Teeth Whitening</h3>
+        <p>Brighten your smile with our safe and effective whitening treatments.</p>
+        <a href="#booking" class="btn-sm">Book Now</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🦷</div>
+        <h3>Dental Implants</h3>
+        <p>Replace missing teeth with natural-looking, long-lasting implants.</p>
+        <a href="#booking" class="btn-sm">Book Now</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">😁</div>
+        <h3>Braces & Orthodontics</h3>
+        <p>Straighten your teeth with modern braces and clear aligner options.</p>
+        <a href="#booking" class="btn-sm">Book Now</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🚨</div>
+        <h3>Emergency Dental Care</h3>
+        <p>Immediate care for urgent dental problems — we're here when you need us.</p>
+        <a href="#booking" class="btn-sm">Book Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <p class="section-label">Patient Stories</p>
+    <h2 class="section-title">What Our Patients Say</h2>
+    <p class="section-sub">Trusted by hundreds of happy patients in Houston</p>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p>"Dr. Smith and the team made my dental cleaning comfortable and stress-free! I'll definitely be coming back."</p>
+        <div class="review-author">
+          <div class="review-avatar">JS</div>
+          <div><strong>Jane S.</strong><small>Houston, TX</small></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p>"Highly professional staff and very affordable pricing. Best dental experience I've had in Houston."</p>
+        <div class="review-author">
+          <div class="review-avatar">MR</div>
+          <div><strong>Michael R.</strong><small>Houston, TX</small></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p>"Modern equipment and friendly dentists – I feel safe here! My whole family comes to Texas Dental."</p>
+        <div class="review-author">
+          <div class="review-avatar">SL</div>
+          <div><strong>Samantha L.</strong><small>Houston, TX</small></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p>"Quick appointment, no waiting. They explained everything clearly and the results were amazing!"</p>
+        <div class="review-author">
+          <div class="review-avatar">DK</div>
+          <div><strong>David K.</strong><small>Houston, TX</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <p class="section-label">Our Advantage</p>
+    <h2 class="section-title">Why Choose Texas Dental Services?</h2>
+    <p class="section-sub">We combine expertise, technology, and genuine care</p>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🏆</div>
+        <h3>Experienced Dentist</h3>
+        <p>Years of professional dental care with hundreds of satisfied patients.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💰</div>
+        <h3>Affordable Pricing</h3>
+        <p>Transparent and competitive rates with flexible payment options.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">❤️</div>
+        <h3>Friendly Staff</h3>
+        <p>Patient-focused and approachable team that puts you at ease.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🔬</div>
+        <h3>Modern Equipment</h3>
+        <p>State-of-the-art technology for precise, comfortable treatments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section id="booking">
+    <p class="section-label">Get Started</p>
+    <h2 class="section-title">Book Your Appointment</h2>
+    <p class="section-sub">Fill out the form below and we'll confirm your visit shortly</p>
+    <div class="form-wrap reveal">
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="fphone">Phone Number</label>
+            <input type="tel" id="fphone" name="phone" placeholder="+1 (713) 000-0000" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fservice">Select Service</label>
+            <select id="fservice" name="service" required>
+              <option value="" disabled selected>Choose a service</option>
+              <option>Teeth Cleaning</option>
+              <option>Teeth Whitening</option>
+              <option>Dental Implants</option>
+              <option>Braces & Orthodontics</option>
+              <option>Emergency Dental Care</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fdate">Preferred Date</label>
+            <input type="date" id="fdate" name="date" required />
+          </div>
+        </div>
+        <button type="submit" class="form-submit">📅 Book Now</button>
+      </form>
+      <div class="form-thanks" id="formThanks">
+        <div class="thanks-icon">🎉</div>
+        <h3>Appointment Requested!</h3>
+        <p>Thank you! We'll call you shortly to confirm your visit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section id="cta">
+    <h2>Call Now or Book Your Appointment Today</h2>
+    <p>Don't wait — your healthy smile is just one click away.</p>
+    <div class="cta-btns">
+      <a href="tel:+17139268896" class="btn-white">📞 Call (713) 926-8896</a>
+      <a href="#booking" class="btn-outline-white">📅 Book Appointment</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">🦷 <span style="color:var(--blue)">Texas</span> Dental</div>
+        <p>Professional, affordable, and patient-focused dental care in Houston, TX.</p>
+        <div class="footer-contact">
+          <a href="tel:+17139268896">📞 (713) 926-8896</a>
+          <a href="https://maps.google.com/?q=5616+Lawndale+St+Houston+TX" target="_blank" rel="noopener">📍 5616 Lawndale St # A204, Houston, TX</a>
+        </div>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#booking">Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-hours">
+        <h4>Business Hours</h4>
+        <p>Mon–Fri: <span>9am – 6pm</span></p>
+        <p>Saturday: <span>10am – 3pm</span></p>
+        <p>Sunday: <span>Closed</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Texas Dental Services. All rights reserved. | 5616 Lawndale St # A204, Houston, TX</p>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM CTA BAR -->
+  <div class="mobile-cta-bar" aria-label="Quick actions">
+    <a href="tel:+17139268896" class="bar-call">📞 Call Now</a>
+    <a href="#booking" class="bar-book">📅 Book Appointment</a>
+  </div>
+
+  <!-- STICKY CALL BUTTON (mobile) -->
+  <a href="tel:+17139268896" class="sticky-call" aria-label="Call us">📞</a>
+
+  <script>
+    const NAV_HEIGHT = 64;
+
+    // ── Mobile nav toggle ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    hamburger.addEventListener('keydown', e => { if (e.key === 'Enter') navLinks.classList.toggle('open'); });
+
+    // ── Smooth scroll with header offset for ALL anchor links ──
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (!target) return;
+        e.preventDefault();
+
+        // Close mobile menu
+        navLinks.classList.remove('open');
+
+        // Extra offset on mobile for bottom CTA bar
+        const barOffset = window.innerWidth <= 640 ? 64 : 0;
+        const top = target.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT - 12 - barOffset;
+
+        window.scrollTo({ top, behavior: 'smooth' });
+
+        if (targetId === '#services') {
+          triggerServicesEntrance();
+        }
+      });
+    });
+
+    // ── Services entrance animation on nav click ──
+    function triggerServicesEntrance() {
+      const section = document.getElementById('services');
+      const cards   = section.querySelectorAll('.service-card');
+      const btns    = section.querySelectorAll('.btn-sm');
+
+      // Reset & re-trigger section title pop
+      section.classList.remove('section-highlight');
+      void section.offsetWidth; // reflow
+      section.classList.add('section-highlight');
+
+      // Stagger cards
+      cards.forEach((card, i) => {
+        card.classList.remove('card-enter', 'reveal', 'visible');
+        card.style.animationDelay = '';
+        setTimeout(() => {
+          card.classList.add('card-enter');
+          // Re-add reveal+visible so they stay visible after animation
+          card.addEventListener('animationend', () => {
+            card.classList.remove('card-enter');
+            card.classList.add('reveal', 'visible');
+          }, { once: true });
+        }, i * 120);
+      });
+
+      // Pulse the Book Now buttons after cards appear
+      const lastDelay = cards.length * 120 + 300;
+      setTimeout(() => {
+        btns.forEach(btn => {
+          btn.classList.remove('pulse-cta');
+          void btn.offsetWidth;
+          btn.classList.add('pulse-cta');
+          btn.addEventListener('animationend', () => btn.classList.remove('pulse-cta'), { once: true });
+        });
+      }, lastDelay);
+    }
+
+    // ── Scroll reveal (IntersectionObserver) ──
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ── Active nav link on scroll ──
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: `-${NAV_HEIGHT}px 0px -55% 0px`, threshold: 0 });
+
+    sections.forEach(s => activeObserver.observe(s));
+
+    // ── Booking form submit (demo) ──
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('formThanks').style.display = 'block';
+    });
+
+    // ── Min date for date picker ──
+    document.getElementById('fdate').setAttribute('min', new Date().toISOString().split('T')[0]);
+  </script>
+</body>
+</html>
